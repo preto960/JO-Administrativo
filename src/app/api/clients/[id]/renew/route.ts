@@ -193,7 +193,7 @@ export async function POST(
       endTime: planType === 'horario' ? plan.endTime : null,
     }
 
-    if (existingMembership && existingMembership.endDate && existingMembership.status === 'Activo') {
+    if (existingMembership && existingMembership.endDate && existingMembership.status === 'Activo' && existingMembership.endDate >= today) {
       // Active membership: accumulate days
       const existingEnd = new Date(existingMembership.endDate)
       const newEndDate = new Date(existingEnd)
